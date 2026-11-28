@@ -200,7 +200,18 @@ async def execute_skill(
     service: Annotated[ExecutionService, Depends(_get_execution_service)],
 ) -> ExecutionRead:
     """Execute a skill with optional input data."""
-    return await service.execute(skill_id, payload)
+    try:
+        return await service.execute(
+            skill_id,
+            payload.input_data,
+            payload.timeout_seconds,
+            payload.env_vars,
+        )
+    except ValueError as e:
+        if "not found" in str(e) or "not active" in str(e):
+            from fastapi import HTTPException
+            raise HTTPException(status_code=404, detail=str(e))
+        raise
 
 
 @router.get("/skills/{skill_id}/executions", response_model=dict, tags=["executions"])
