@@ -4,6 +4,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
+from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -125,7 +126,7 @@ class SessionSummaryCreate(BaseModel):
     """Fields required to create a session summary."""
     model_config = ConfigDict(extra="forbid")
     instinct_data: dict[str, Any] | None = Field(default=None)
-    session_id: str | None = Field(default=None, min_length=1, max_length=255)
+    session_id: str | None = Field(default=None, max_length=255)
     skill_id: str | None = Field(default=None, max_length=36)
     summary_text: str = Field(..., min_length=1)
 
