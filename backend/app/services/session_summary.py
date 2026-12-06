@@ -78,3 +78,12 @@ class SessionSummaryService:
         await self._session.delete(summary)
         await self._session.flush()
         return True
+
+    async def search(self, query: str) -> list[SessionSummary]:
+        """Search session summaries by summary text substring match."""
+        result = await self._session.execute(
+            select(SessionSummary).where(
+                SessionSummary.summary_text.ilike(f"%{query}%")
+            )
+        )
+        return list(result.scalars().all())

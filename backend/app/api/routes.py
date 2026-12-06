@@ -296,6 +296,19 @@ async def list_session_summaries(
     return [SessionSummaryRead.model_validate(s) for s in summaries]
 
 
+@router.get(
+    "/session-summaries/search",
+    response_model=list[SessionSummaryRead],
+    tags=["session-summaries"],
+)
+async def search_session_summaries(
+    query: str,
+    service: Annotated[SessionSummaryService, Depends(_get_session_summary_service)],
+) -> list[SessionSummaryRead]:
+    """Search session summaries by summary text substring match."""
+    summaries = await service.search(query)
+    return [SessionSummaryRead.model_validate(s) for s in summaries]
+
 @router.put(
     "/session-summaries/{session_id}",
     response_model=SessionSummaryRead,
