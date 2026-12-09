@@ -88,8 +88,15 @@ async def list_skills(
     search: str | None = Query(default=None, max_length=200),
 ) -> dict:
     """List skills with pagination, filtering, and search."""
-    from app.api.schemas import SkillRead
-    return {"items": [], "page": page, "per_page": per_page, "total": 0, "pages": 0}
+    result = await service.list(
+        page=page,
+        per_page=per_page,
+        harness=harness,
+        category=category,
+        is_active=is_active,
+        search=search,
+    )
+    return result
 
 
 @router.get("/skills/{skill_id}", response_model=SkillRead, tags=["skills"])
