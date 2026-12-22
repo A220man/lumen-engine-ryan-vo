@@ -108,6 +108,35 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   return resp.json() as Promise<T>;
 }
 
+
+
+export interface SessionSummary {
+  id: string;
+  session_id: string;
+  skill_id: string | null;
+  summary_text: string;
+  instinct_data: Record<string, any> | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SessionSummaryCreate {
+  session_id: string;
+  skill_id?: string | null;
+  summary_text: string;
+  instinct_data?: Record<string, any> | null;
+}
+
+export interface SessionSummaryRead {
+  id: string;
+  session_id: string;
+  skill_id: string | null;
+  summary_text: string;
+  instinct_data: Record<string, any> | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export const api = {
   health: () => request<HealthResponse>("/health"),
 
@@ -166,5 +195,30 @@ export const api = {
     return request<PaginatedExecutions>(`/skills/${skillId}/executions${query}`);
   },
 
+
+
+  createSessionSummary: (data: SessionSummaryCreate) =>
+    request<SessionSummary>("/api/v1/session-summaries", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
+  getSessionSummary: (sessionId: string) =>
+    request<SessionSummary>("/api/v1/session-summaries/" + sessionId),
+
+  listSessionSummaries: () =>
+    request<SessionSummary[]>("/api/v1/session-summaries"),
+
+  searchSessionSummaries: (query: string) =>
+    request<SessionSummary[]>("/api/v1/session-summaries/search?query=" + query),
+
+  updateSessionSummary: (sessionId: string, data: SessionSummaryCreate) =>
+    request<SessionSummary>("/api/v1/session-summaries/" + sessionId, {
+      method: "PUT",
+      body: JSON.stringify(data),
+    }),
+
+  deleteSessionSummary: (sessionId: string) =>
+    request<void>("/api/v1/session-summaries/" + sessionId, { method: "DELETE"}),
   getExecution: (id: string) => request<Execution>(`/executions/${id}`),
 };
