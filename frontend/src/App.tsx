@@ -1,6 +1,7 @@
 /* Lumen Engine — Agent Harness Performance Optimization System */
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 import SkillCatalog from "./pages/SkillCatalog";
+import SessionSummaryList from "./components/SessionSummaryList";
 import SkillDetail from "./pages/SkillDetail";
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
         </nav>
       </header>
       <main className="app-main">
+        <SessionSummaryList />
         <Routes>
           <Route path="/" element={<SkillCatalog />} />
           <Route path="/skills/:id" element={<SkillDetail />} />

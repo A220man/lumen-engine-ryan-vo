@@ -1,6 +1,22 @@
 # Changelog
 
+## 1.13.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.12.0 — work-in-progress checkpoint
+
+## [1.13.0] - 2026-12-22
+
+### Added
+- Memory Vault: Session summaries persisted — backend API with CRUD and search for session summaries, all 5 tests passing
+- Memory Vault: Frontend SessionSummaryList component — UI for viewing and deleting session summaries, integrated into App
+
+### Changed
+- Updated PLAN.md memory-vault acceptance criteria progress
+- Updated STATUS.md with checkpoint status
+
+
 
 Partial code published for continued development. Known issues: STATUS.md.
 
