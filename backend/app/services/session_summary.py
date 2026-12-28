@@ -52,6 +52,13 @@ class SessionSummaryService:
         result = await self._session.execute(select(SessionSummary))
         return list(result.scalars().all())
 
+    async def list_by_skill(self, skill_id: uuid.UUID) -> list[SessionSummary]:
+        """List session summaries filtered by skill ID."""
+        result = await self._session.execute(
+            select(SessionSummary).where(SessionSummary.skill_id == str(skill_id))
+        )
+        return list(result.scalars().all())
+
     async def update(
         self,
         session_id: str,
